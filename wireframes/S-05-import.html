@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-05 원고 가져오기 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-05" data-title="원고 가져오기" data-funcs="F-002, F-003, F-004" data-step="3"
+  data-note="PPTX 직접 업로드 / Google Docs 링크. 가져오기 시점 내용을 기준 원고로 보관하며 이후 원본 변경은 자동 반영되지 않음(R-04). 분량·크기·지원 요소는 Q-03, Docs 페이지 구분·접근 방식은 Q-02 미정. 처리 중에는 중복 제출 방지(P-01)."
+  data-links='[{"to":"S-06-import-result.html","label":"가져오기 완료/문제 있음 → S-06"},{"to":"S-04-brand.html","label":"이전 → S-04"}]'>
+<main id="main" class="mx-auto max-w-[900px] py-6 px-6">
+  <h1 class="mb-1 text-2xl font-bold">원고 가져오기</h1>
+  <p class="muted mb-6">페이지 구분·순서와 페이지별 텍스트·표·이미지를 그대로 가져옵니다. 가져온 뒤 원본 파일을 수정해도 이 프로젝트에는 자동 반영되지 않습니다.</p>
+
+  <div role="tablist" aria-label="원고 가져오기 방식">
+    <button role="tab" id="t-pptx" aria-controls="p-pptx" aria-selected="true">PPTX 파일 업로드</button>
+    <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false">Google Docs 링크</button>
+  </div>
+
+  <form action="S-06-import-result.html">
+    <section id="p-pptx" role="tabpanel" aria-labelledby="t-pptx" class="card mt-0 rounded-t-none">
+      <div class="card-dashed grid place-items-center gap-2 py-10 text-center">
+        <span class="ph !h-14 !w-14" aria-hidden="true"></span>
+        <p class="font-bold">PPTX 파일을 여기에 끌어다 놓으세요</p>
+        <p class="muted text-sm">또는 아래 버튼으로 파일을 선택하세요(끌어다 놓기는 보조 수단).</p>
+        <label for="pptx" class="btn cursor-pointer">파일 선택</label>
+        <input id="pptx" type="file" class="sr-only" accept=".pptx" aria-describedby="pptx-help">
+        <p id="pptx-help" class="help">지원 형식: .pptx · 최대 분량/용량은 Q-03 확정 후 표기</p>
+      </div>
+    </section>
+
+    <section id="p-docs" role="tabpanel" aria-labelledby="t-docs" class="card rounded-t-none" hidden>
+      <div class="field">
+        <label for="docs">Google Docs 문서 링크 <span class="req" aria-hidden="true">*</span></label>
+        <input id="docs" class="input" type="url" inputmode="url" placeholder="https://docs.google.com/document/..." aria-describedby="docs-help" autocomplete="off">
+        <p id="docs-help" class="help">문서에 접근할 수 있어야 하며 페이지 구분을 확인할 수 있어야 합니다. 링크를 입력해도 지속 동기화는 설정되지 않습니다.</p>
+      </div>
+    </section>
+
+    <div class="mt-6 flex flex-wrap justify-between gap-3">
+      <a class="btn" href="S-04-brand.html">이전</a>
+      <button class="btn btn-primary" type="submit">원고 가져오기</button>
+    </div>
+  </form>
+
+  <h2 class="mb-3 mt-10 text-lg font-bold">상태 변형</h2>
+  <div class="grid gap-4">
+    <section class="variant" aria-labelledby="v-prog">
+      <h3 id="v-prog">가져오는 중 (버튼 비활성 · 진행 표시)</h3>
+      <div class="card">
+        <p id="prog-l" class="mb-2 font-bold">원고를 읽는 중… 12 / 30 슬라이드</p>
+        <div class="h-3 rounded bg-gray-300" role="progressbar" aria-labelledby="prog-l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><div class="h-3 w-[40%] rounded bg-gray-900"></div></div>
+        <button class="btn mt-3" type="button" disabled aria-disabled="true">가져오는 중…</button>
+      </div>
+    </section>
+
+    <section class="variant" aria-labelledby="v-e1">
+      <h3 id="v-e1">실패 · 구분해서 안내 (원인 + 해결 방법)</h3>
+      <div class="grid gap-3 grid-cols-2" role="alert">
+        <div class="card-dashed"><p class="err">문서에 접근할 수 없습니다.</p><p class="muted text-sm">공유 설정을 확인하거나 접근 권한을 요청한 뒤 다시 시도하세요. 빈 원고로 처리하지 않습니다.</p><button class="btn mt-2" type="button">다시 시도</button></div>
+        <div class="card-dashed"><p class="err">페이지 구분을 확인할 수 없습니다.</p><p class="muted text-sm">임의로 페이지를 나누지 않습니다. 페이지 구분이 있는 문서로 바꾸거나 PPTX로 가져오세요.</p></div>
+        <div class="card-dashed"><p class="err">지원하지 않는 형식이거나 파일을 읽을 수 없습니다.</p><p class="muted text-sm">.pptx 파일인지 확인하고 손상 여부를 점검하세요.</p></div>
+        <div class="card-dashed"><p class="err">일부 항목을 가져오지 못했습니다. (슬라이드 7 이미지 외 2건)</p><p class="muted text-sm">정상 가져오기로 표시하지 않습니다. 다음 화면에서 위치와 사유를 확인합니다.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

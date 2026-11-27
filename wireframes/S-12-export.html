@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-12 PDF 출력 상태 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-12" data-title="PDF 출력 상태" data-funcs="F-014, F-015"
+  data-note="S-11과 단계형 한 화면으로 합칠 수 있음. 출력 실패 재시도는 같은 건 기준으로 중복 차감·청구 없음, 완료된 결과물의 새 다운로드 요청과 구분(Q-10). PDF 규격·폰트·이미지 품질 Q-11. 코멘트는 PDF 제외."
+  data-links='[{"to":"S-08-canvas.html","label":"완료 후 캔버스로 → S-08"},{"to":"S-02-projects.html","label":"프로젝트 목록 → S-02"}]'>
+<main id="main" class="mx-auto max-w-[720px] py-6 px-6">
+  <h1 class="mb-6 text-2xl font-bold">PDF 만들기</h1>
+
+  <ol class="steps mb-6" aria-label="출력 진행 단계">
+    <li><span aria-hidden="true">✓</span> 대조·확인<span class="sr-only"> (완료)</span></li>
+    <li><span aria-hidden="true">✓</span> 요금 확인<span class="sr-only"> (완료)</span></li>
+    <li aria-current="step">PDF 생성</li>
+    <li>제공</li>
+  </ol>
+
+  <section class="card grid gap-3" aria-labelledby="h-st">
+    <h2 id="h-st" class="font-bold">상태: 제공 가능</h2>
+    <div role="status" aria-live="polite" class="grid gap-3">
+      <p>✓ PDF가 준비되었습니다.</p>
+      <div class="flex items-center gap-3"><span class="ph !h-16 !w-12 shrink-0" aria-hidden="true"></span><div><p class="font-bold break">2026-SaaS-가이드북.pdf</p><p class="muted text-sm">30페이지 · 파일 크기 표시</p></div></div>
+      <a class="btn btn-primary w-fit" href="#" download>PDF 받기</a>
+      <p class="help">코멘트 핀·텍스트·첨부 이미지는 포함되지 않았습니다.</p>
+    </div>
+    <div class="flex flex-wrap gap-2 border-t-[1.5px] border-gray-300 pt-3"><a class="btn" href="S-08-canvas.html">캔버스로 돌아가기</a><a class="btn btn-ghost" href="S-02-projects.html">프로젝트 목록</a></div>
+  </section>
+
+  <h2 class="mb-3 mt-10 text-lg font-bold">상태 변형</h2>
+  <div class="grid gap-4">
+    <section class="variant"><h3>대기 · 생성 중 (이 화면을 나가도 계속됨)</h3>
+      <div class="card" role="status" aria-live="polite"><p id="ex-l" class="font-bold">PDF를 만드는 중… 18 / 30 페이지</p>
+        <div class="mt-2 h-3 rounded bg-gray-300" role="progressbar" aria-labelledby="ex-l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="h-3 w-[60%] rounded bg-gray-900"></div></div>
+        <p class="help mt-2">완료되면 이 화면과 프로젝트 목록에서 받을 수 있습니다.</p></div></section>
+    <section class="variant"><h3>출력 실패</h3>
+      <div class="card-dashed" role="alert"><p class="err">PDF를 만들지 못했습니다.</p>
+        <p class="muted text-sm">다시 시도해도 무료 횟수가 다시 차감되지 않고, 이미 결제한 경우 추가로 청구되지 않습니다. 디자인은 그대로입니다.</p>
+        <div class="mt-2 flex gap-2"><button class="btn btn-primary" type="button">다시 시도</button><a class="btn" href="S-08-canvas.html">캔버스로</a></div></div></section>
+    <section class="variant"><h3>출력 전 편집으로 내용이 바뀐 경우 (P-05)</h3>
+      <div class="card-dashed" role="alert"><p class="font-bold">대조한 이후 디자인이 수정되었습니다.</p>
+        <p class="muted text-sm">변경된 내용으로 다시 대조한 뒤 진행합니다.</p><a class="btn mt-2" href="S-09-compare.html">다시 대조하기</a></div></section>
+  </div>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-08 캔버스 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-08" data-title="캔버스 (+ S-08a 차트 패널, S-08b 코멘트 패널)" data-funcs="F-009, F-010, F-011, F-013, F-014, F-016(진입), F-017"
+  data-note="작업 허브. 드래그 이동·크기 조절에는 숫자 입력·화살표 키 대안 제공(WCAG 2.2). 코멘트는 대조·PDF에서 제외. 페이지 추가·삭제·이동 범위 Q-06, 차트 유형 Q-07, 저장 방식 Q-08, 페이지 규격 Q-11 미정. 도형·레이어·그룹은 MVP 밖."
+  data-links='[{"to":"S-09-compare.html","label":"내용 대조 → S-09"},{"to":"S-10-download-confirm.html","label":"PDF 다운로드(문제 있음) → S-10"},{"to":"S-11-payment.html","label":"PDF 다운로드(문제 없음) → S-11"},{"to":"S-13-designer-service.html","label":"디자이너 서비스 → S-13"},{"to":"S-02-projects.html","label":"프로젝트 목록 → S-02"}]'>
+<main id="main" class="mx-auto max-w-[1440px] px-0 py-0">
+
+  <!-- 작업 툴바 -->
+  <div class="sticky top-14 z-30 flex flex-wrap items-center gap-2 border-b-2 border-gray-500 bg-white py-2 px-6">
+    <a class="btn btn-ghost" href="S-02-projects.html" aria-label="프로젝트 목록으로 돌아가기">← 목록</a>
+    <h1 class="min-w-0 flex-1 truncate font-bold text-lg" title="2026 SaaS 가이드북">2026 SaaS 가이드북 <span class="tag">가이드북</span></h1>
+    <p id="save" class="tag" role="status" aria-live="polite">✓ 저장됨 14:32</p>
+    <a class="btn" href="S-09-compare.html">내용 대조</a>
+    <a class="btn" href="S-13-designer-service.html">디자이너 서비스</a>
+    <a class="btn btn-primary" href="S-10-download-confirm.html">PDF 다운로드</a>
+  </div>
+
+  <div class="grid gap-0 grid-cols-[208px_minmax(0,1fr)_360px]">
+
+    <!-- 페이지 목록 -->
+    <nav class="border-gray-300 bg-white p-3 min-h-[calc(100dvh-112px)] border-r-2" aria-label="페이지 목록">
+      <div class="mb-2 flex items-center justify-between"><h2 class="font-bold">페이지 (30)</h2>
+        <button class="btn btn-icon" type="button" aria-label="페이지 추가" aria-haspopup="menu">＋</button></div>
+      <ol class="flex list-none gap-2 p-0 flex-col overflow-visible">
+        <li><a class="card block !p-2 !border-[3px] !border-gray-900" href="#pg1" aria-current="page"><span class="ph block h-16 w-full"><span>1</span></span><span class="text-sm">1 · 표지</span></a></li>
+        <li><a class="card block !p-2" href="#pg1"><span class="ph block h-16 w-full"><span>2</span></span><span class="text-sm">2 · 목차</span></a></li>
+        <li><a class="card block !p-2" href="#pg1"><span class="ph block h-16 w-full"><span>3</span></span><span class="text-sm">3</span></a></li>
+        <li><a class="card block !p-2" href="#pg1"><span class="ph block h-16 w-full"><span>4</span></span><span class="text-sm">4 <span class="tag tag-dash">핀 2</span></span></a></li>
+      </ol>
+      <p class="help mt-2">…이하 생략. 페이지 복제·삭제·이동은 ⋯ 메뉴(Q-06).</p>
+    </nav>
+
+    <!-- 캔버스 -->
+    <section class="min-w-0 bg-gray-200 p-6" aria-labelledby="h-canvas">
+      <h2 id="h-canvas" class="sr-only">편집 영역 · 1페이지</h2>
+      <div class="mx-auto mb-3 flex max-w-[760px] flex-wrap gap-2" role="toolbar" aria-label="요소 도구">
+        <button class="btn" type="button" aria-pressed="true">선택</button>
+        <button class="btn" type="button">텍스트</button>
+        <button class="btn" type="button">표</button>
+        <button class="btn" type="button">이미지</button>
+        <button class="btn" type="button">차트</button>
+        <button class="btn" type="button" aria-pressed="false">코멘트 추가</button>
+        <span class="mx-1 w-px bg-gray-500 block" aria-hidden="true"></span>
+        <button class="btn" type="button" aria-label="실행 취소">↶</button>
+        <button class="btn" type="button" aria-label="다시 실행">↷</button>
+      </div>
+
+      <div id="pg1" class="relative mx-auto aspect-[4/3] w-full max-w-[760px] border-2 border-gray-500 bg-white" tabindex="0" aria-label="1페이지 캔버스. 요소는 Tab으로 이동, 화살표 키로 1px 이동, Shift+화살표로 10px 이동">
+        <div class="absolute left-[6%] top-[8%] w-[50%] border-2 border-dashed border-gray-900 p-2" aria-label="선택된 요소: 제목 텍스트">
+          <span class="line line-h w-90"></span><span class="line line-h w-60"></span>
+          <span class="absolute -left-1.5 -top-1.5 h-3 w-3 border-2 border-gray-900 bg-white"></span><span class="absolute -right-1.5 -top-1.5 h-3 w-3 border-2 border-gray-900 bg-white"></span>
+          <span class="absolute -bottom-1.5 -left-1.5 h-3 w-3 border-2 border-gray-900 bg-white"></span><span class="absolute -bottom-1.5 -right-1.5 h-3 w-3 border-2 border-gray-900 bg-white"></span>
+        </div>
+        <div class="absolute left-[6%] top-[34%] w-[50%] p-2"><span class="line w-90"></span><span class="line w-75"></span><span class="line w-90"></span><span class="line w-60"></span></div>
+        <div class="ph absolute right-[6%] top-[8%] h-[40%] w-[32%]"><span>차트</span></div>
+        <div class="ph absolute bottom-[8%] left-[6%] h-[28%] w-[88%]"><span>이미지 / 표</span></div>
+        <button class="pin absolute left-[58%] top-[10%]" type="button" aria-label="코멘트 1번, 제목 위치"><span>1</span></button>
+        <button class="pin absolute right-[8%] top-[52%]" type="button" aria-label="코멘트 2번, 차트 아래"><span>2</span></button>
+      </div>
+      <p class="mx-auto mt-2 max-w-[760px] text-sm muted">페이지 규격은 Q-11 확정 후 반영. 핀(1,2)은 편집용 표시이며 PDF에는 출력되지 않습니다.</p>
+    </section>
+
+    <!-- 우측 패널 -->
+    <aside class="min-w-0 border-gray-300 bg-white min-h-[calc(100dvh-112px)] border-l-2" aria-label="편집 패널">
+      <div role="tablist" aria-label="패널">
+        <button role="tab" id="tb-prop" aria-controls="pn-prop" aria-selected="true">속성</button>
+        <button role="tab" id="tb-chart" aria-controls="pn-chart" aria-selected="false">차트</button>
+        <button role="tab" id="tb-cmt" aria-controls="pn-cmt" aria-selected="false">코멘트 <span class="tag">2</span></button>
+        <button role="tab" id="tb-cmp" aria-controls="pn-cmp" aria-selected="false">대조</button>
+      </div>
+
+      <!-- 속성 -->
+      <section id="pn-prop" role="tabpanel" aria-labelledby="tb-prop" class="grid gap-4 p-4">
+        <h3 class="font-bold">제목 텍스트</h3>
+        <div class="field"><label for="txt">내용</label><textarea id="txt" class="textarea">원고의 문구가 그대로 들어갑니다</textarea></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="field"><label for="fs">크기</label><select id="fs" class="select"><option>32</option></select></div>
+          <div class="field"><label for="fw">굵기</label><select id="fw" class="select"><option>Bold</option></select></div>
+        </div>
+        <fieldset class="grid gap-3">
+          <legend class="legend mb-1">위치·크기 (숫자 입력)</legend>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="field"><label for="px">X</label><input id="px" class="input" inputmode="numeric" value="48"></div>
+            <div class="field"><label for="py">Y</label><input id="py" class="input" inputmode="numeric" value="64"></div>
+            <div class="field"><label for="pw">너비</label><input id="pw" class="input" inputmode="numeric" value="380"></div>
+            <div class="field"><label for="ph">높이</label><input id="ph" class="input" inputmode="numeric" value="90"></div>
+          </div>
+          <p class="help">끌어서 이동·크기 조절하는 대신 숫자 입력이나 화살표 키를 쓸 수 있습니다.</p>
+        </fieldset>
+        <div class="flex flex-wrap gap-2"><button class="btn" type="button">앞으로</button><button class="btn" type="button">뒤로</button><button class="btn btn-danger" type="button">요소 삭제</button></div>
+      </section>
+
+      <!-- S-08a 차트 -->
+      <section id="pn-chart" role="tabpanel" aria-labelledby="tb-chart" class="grid gap-4 p-4" hidden>
+        <h3 class="font-bold">차트 만들기·수정 <span class="tag tag-dash">S-08a</span></h3>
+        <div class="field"><label for="src">데이터 출처</label>
+          <select id="src" class="select"><option>원고의 표 선택 (p.5 표 1)</option><option>직접 입력</option></select></div>
+        <div class="field"><label for="ctype">차트 유형</label>
+          <select id="ctype" class="select" aria-describedby="ctype-h"><option>막대</option><option>선</option><option>원형</option></select>
+          <p id="ctype-h" class="help">지원 유형은 Q-07에서 확정합니다.</p></div>
+        <div class="tablewrap"><table class="wf"><caption class="sr-only">차트 데이터 편집</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead>
+          <tbody><tr><td><input class="input" aria-label="항목 1 이름" value="1분기"></td><td><input class="input" inputmode="decimal" aria-label="항목 1 값" value="120"></td></tr>
+                 <tr><td><input class="input" aria-label="항목 2 이름" value="2분기"></td><td><input class="input" inputmode="decimal" aria-label="항목 2 값" value="150"></td></tr></tbody></table></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="field"><label for="cc">색상</label><select id="cc" class="select"><option>브랜드 메인</option></select></div>
+          <div class="field"><label for="cl">레이블</label><select id="cl" class="select"><option>값 표시</option></select></div>
+        </div>
+        <div class="card-dashed"><div class="ph h-28"><span>차트 미리보기</span></div><p class="help mt-2">색만으로 구분하지 않도록 범례·값 레이블을 함께 표시합니다. 원본 값·항목은 보존됩니다.</p></div>
+        <p class="err" role="alert">값은 숫자로 입력해 주세요. (예시 오류)</p>
+        <button class="btn btn-primary" type="button">차트 생성 / 갱신</button>
+      </section>
+
+      <!-- S-08b 코멘트 -->
+      <section id="pn-cmt" role="tabpanel" aria-labelledby="tb-cmt" class="grid gap-4 p-4" hidden>
+        <h3 class="font-bold">위치 기반 코멘트 <span class="tag tag-dash">S-08b</span></h3>
+        <p class="tag w-fit">내용 대조·PDF에서 제외됩니다</p>
+        <button class="btn" type="button">+ 코멘트 추가 (위치 지정)</button>
+        <p class="help">캔버스를 클릭하거나, 요소를 선택하고 Enter 키로 위치를 지정할 수 있습니다.</p>
+        <form class="card grid gap-3" aria-label="새 코멘트">
+          <div class="field"><label for="ct">내용</label><textarea id="ct" class="textarea" aria-describedby="ct-h"></textarea>
+            <p id="ct-h" class="help">텍스트 또는 이미지 중 하나 이상이 필요합니다.</p></div>
+          <div class="field"><label for="ci" class="btn w-fit cursor-pointer">이미지 첨부</label><input id="ci" type="file" class="sr-only" accept="image/*"></div>
+          <div class="flex gap-2"><button class="btn btn-primary" type="submit">저장</button><button class="btn" type="button">취소</button></div>
+        </form>
+        <ul class="grid list-none gap-3 p-0">
+          <li class="card"><p class="flex items-center gap-2 font-bold"><span class="pin"><span>1</span></span> 1페이지 · 제목</p><p class="text-sm">제목을 조금 줄여주세요.</p></li>
+          <li class="card"><p class="flex items-center gap-2 font-bold"><span class="pin"><span>2</span></span> 1페이지 · 차트</p><div class="ph mt-1 h-16"><span>첨부 이미지</span></div><p class="mt-1 text-sm">참고 이미지처럼 배치</p></li>
+        </ul>
+        <p class="err" role="alert">이미지를 업로드하지 못했습니다. 다시 시도해 주세요. (예시 오류)</p>
+      </section>
+
+      <!-- 대조 요약 -->
+      <section id="pn-cmp" role="tabpanel" aria-labelledby="tb-cmp" class="grid gap-4 p-4" hidden>
+        <h3 class="font-bold">원고 대조 요약</h3>
+        <ul class="grid list-none gap-2 p-0">
+          <li class="card flex justify-between"><span>달라진 내용</span><strong>3건</strong></li>
+          <li class="card flex justify-between"><span>누락</span><strong>1건</strong></li>
+          <li class="card flex justify-between"><span>미확인</span><strong>3건</strong></li>
+        </ul>
+        <a class="btn" href="S-09-compare.html">자세히 보기</a>
+      </section>
+    </aside>
+  </div>
+
+  <div class="pb-4 px-6">
+    <h2 class="mb-3 mt-6 text-lg font-bold">상태 변형</h2>
+    <div class="grid gap-4 grid-cols-3">
+      <section class="variant"><h3>저장 중 / 실패</h3>
+        <p class="tag" role="status">저장 중…</p>
+        <div class="card-dashed mt-2" role="alert"><p class="err">저장하지 못했습니다. 변경 내용은 이 화면에 남아 있습니다.</p><button class="btn mt-2" type="button">다시 저장</button></div></section>
+      <section class="variant"><h3>미저장 변경 후 나가기 확인</h3>
+        <div class="card-dashed"><p class="font-bold">저장하지 않은 변경이 있습니다.</p><div class="mt-2 flex flex-wrap gap-2"><button class="btn btn-primary" type="button">저장하고 나가기</button><button class="btn btn-danger" type="button">저장 안 함</button><button class="btn" type="button">계속 편집</button></div></div></section>
+      <section class="variant"><h3>배치 문제 표시</h3>
+        <div class="card-dashed"><p class="err">3페이지 표가 영역을 넘칩니다.</p><p class="muted text-sm">원고는 수정하지 않았습니다. 직접 조정해 주세요.</p><a class="btn mt-2" href="#pg1">해당 위치로 이동</a></div></section>
+    </div>
+  </div>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

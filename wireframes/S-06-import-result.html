@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-06 가져오기 결과 확인 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-06" data-title="가져오기 결과 확인 [제안]" data-funcs="F-002, F-003, F-004, F-006"
+  data-step="3"
+  data-note="S-05에 합칠 수 있는 결과 단계. 부분 실패 후 진행 허용 여부는 Q-03. 페이지 구분 자체를 확정 못 하면 샘플 생성 보류(P-02). 여기서 보관된 항목이 이후 대조의 ‘미확인’으로 이어짐."
+  data-links='[{"to":"S-07-sample-review.html","label":"샘플 시안 생성 → S-07"},{"to":"S-05-import.html","label":"원고 다시 가져오기 → S-05"}]'>
+<main id="main" class="mx-auto max-w-[1100px] py-6 px-6">
+  <h1 class="mb-1 text-2xl font-bold">가져오기 결과</h1>
+  <p id="sum" class="mb-6" role="status"><strong>30페이지</strong>를 원고 순서 그대로 불러왔습니다. <strong>가져오지 못한 항목 3건</strong>이 있습니다.</p>
+
+  <div class="grid gap-6 grid-cols-[1fr_360px]">
+    <div class="grid gap-6">
+      <section aria-labelledby="h-issues">
+        <h2 id="h-issues" class="mb-2 text-lg font-bold">가져오지 못한 항목</h2>
+        <div class="tablewrap">
+          <table class="wf">
+            <caption class="sr-only">가져오지 못한 항목의 위치와 사유</caption>
+            <thead><tr><th scope="col">위치</th><th scope="col">항목</th><th scope="col">사유</th><th scope="col">영향</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">슬라이드 7</th><td>이미지 2개</td><td>이미지를 읽을 수 없음</td><td>대조 시 ‘미확인’으로 표시</td></tr>
+              <tr><th scope="row">슬라이드 18</th><td>표 1개</td><td>지원하지 않는 요소(병합 셀)</td><td>대조 시 ‘미확인’으로 표시</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="help mt-2">이 항목들은 정상으로 처리되지 않으며, 이후 내용 대조에서 ‘미확인’으로 안내됩니다.</p>
+      </section>
+
+      <section aria-labelledby="h-pages">
+        <h2 id="h-pages" class="mb-2 text-lg font-bold">페이지 대응 (원고 → 캔버스 1:1)</h2>
+        <ul class="grid list-none gap-3 p-0 grid-cols-5">
+          <li class="card !p-2"><div class="ph h-20"><span>1</span></div><p class="mt-1 text-sm">1 · 표지</p></li>
+          <li class="card !p-2"><div class="ph h-20"><span>2</span></div><p class="mt-1 text-sm">2 · 목차</p></li>
+          <li class="card !p-2"><div class="ph h-20"><span>3</span></div><p class="mt-1 text-sm">3</p></li>
+          <li class="card !p-2"><div class="ph h-20"><span>7</span></div><p class="mt-1 text-sm">7 <span class="tag tag-dash">항목 1</span></p></li>
+          <li class="card !p-2"><div class="ph h-20"><span>18</span></div><p class="mt-1 text-sm">18 <span class="tag tag-dash">항목 1</span></p></li>
+        </ul>
+        <p class="help mt-2">…나머지 페이지 생략(와이어프레임). 목록이 길면 가상화/더보기로 처리합니다.</p>
+      </section>
+    </div>
+
+    <aside class="sticky top-20 self-start card grid gap-3" aria-labelledby="h-next">
+      <h2 id="h-next" class="font-bold">다음 단계</h2>
+      <p class="muted text-sm">표지와 내지 1~2페이지만 먼저 샘플 시안으로 디자인합니다. 나머지 페이지는 승인 후 적용됩니다.</p>
+      <label class="flex items-start gap-3"><input type="checkbox" class="mt-1 h-5 w-5"> <span class="text-sm">가져오지 못한 항목이 있음을 확인했고, 이대로 진행합니다. <span class="tag tag-dash">Q-03 확정 시</span></span></label>
+      <a class="btn btn-primary" href="S-07-sample-review.html">샘플 시안 만들기</a>
+      <a class="btn" href="S-05-import.html">원고 다시 가져오기</a>
+    </aside>
+  </div>
+
+  <section class="variant mt-8" aria-labelledby="v-block">
+    <h3 id="v-block">상태 변형 · 페이지 구분 불명확 (진행 불가)</h3>
+    <div class="card-dashed" role="alert">
+      <p class="err">페이지 구분을 확인할 수 없어 샘플 시안을 만들 수 없습니다.</p>
+      <p class="muted text-sm">페이지를 임의로 나누지 않습니다. 페이지 구분이 있는 원고를 다시 가져와 주세요.</p>
+      <div class="mt-3 flex flex-wrap gap-2"><button class="btn" type="button" disabled aria-disabled="true">샘플 시안 만들기</button><a class="btn btn-primary" href="S-05-import.html">원고 다시 가져오기</a></div>
+    </div>
+  </section>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

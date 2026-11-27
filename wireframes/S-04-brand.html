@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-04 브랜드 설정 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-04" data-title="브랜드 설정" data-funcs="F-005" data-step="2"
+  data-note="수동 등록만 MVP(자동 추출은 후속). 허용 로고 형식·용량(Q-03), 필수값·지원 폰트·대체 정책(Q-04) 미정. 저장 브랜드는 다음 프로젝트에서 재사용. 입력은 blur 시 검증."
+  data-links='[{"to":"S-05-import.html","label":"저장 후 다음 → S-05 원고 가져오기"},{"to":"S-03-type.html","label":"이전 → S-03"}]'>
+<main id="main" class="mx-auto max-w-[1100px] py-6 px-6">
+  <h1 class="mb-1 text-2xl font-bold">브랜드 설정</h1>
+  <p class="muted mb-6">로고, 컬러, 폰트를 직접 지정하면 모든 페이지 디자인에 사용됩니다.</p>
+
+  <form action="S-05-import.html" class="grid gap-6 grid-cols-[1fr_360px]">
+    <div class="grid gap-6">
+      <div class="field">
+        <label for="saved">저장된 브랜드 불러오기</label>
+        <select id="saved" class="select"><option>선택 안 함 (새로 등록)</option><option>우리회사 기본 브랜드</option></select>
+        <p class="help">이전 프로젝트에서 저장한 설정을 그대로 사용할 수 있습니다.</p>
+      </div>
+
+      <fieldset class="card grid gap-3">
+        <legend class="legend px-1">로고</legend>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="ph h-24 w-40"><span>로고 미리보기</span></div>
+          <div class="grid gap-1">
+            <label for="logo" class="btn w-fit cursor-pointer">파일 선택</label>
+            <input id="logo" type="file" class="sr-only" accept="image/*" aria-describedby="logo-help">
+            <p id="logo-help" class="help">허용 형식·용량: (Q-03 확정 후 표기). 로고는 정보 전달용이므로 대체 텍스트를 입력하세요.</p>
+          </div>
+        </div>
+        <div class="field max-w-sm">
+          <label for="logo-alt">로고 대체 텍스트</label>
+          <input id="logo-alt" class="input" autocomplete="off">
+        </div>
+      </fieldset>
+
+      <fieldset class="card grid gap-4 grid-cols-2">
+        <legend class="legend px-1">컬러</legend>
+        <div class="field">
+          <label for="c1">메인 컬러 <span class="req" aria-hidden="true">*</span></label>
+          <div class="flex gap-2"><span class="ph !h-11 !w-11 shrink-0" aria-hidden="true"></span><input id="c1" class="input" placeholder="#000000" inputmode="text" aria-describedby="c1-help" required aria-required="true"></div>
+          <p id="c1-help" class="help">HEX 값을 입력하거나 선택기로 고르세요.</p>
+        </div>
+        <div class="field">
+          <label for="c2">서브 컬러 <span class="req" aria-hidden="true">*</span></label>
+          <div class="flex gap-2"><span class="ph !h-11 !w-11 shrink-0" aria-hidden="true"></span><input id="c2" class="input" placeholder="#000000" aria-describedby="c2-err" aria-invalid="true" value="#12G"><!-- 오류 변형 예시 --></div>
+          <p id="c2-err" class="err">올바른 HEX 값이 아닙니다. 예: #1A2B3C</p>
+        </div>
+        <p class="help col-span-2">본문 글자와 배경의 대비가 낮으면 안내를 표시합니다(색만으로 정보를 전달하지 않음).</p>
+      </fieldset>
+
+      <fieldset class="card grid gap-3">
+        <legend class="legend px-1">폰트</legend>
+        <div class="field max-w-sm">
+          <label for="font">적용 폰트 <span class="req" aria-hidden="true">*</span></label>
+          <select id="font" class="select" aria-describedby="font-help"><option>폰트 선택</option><option>폰트 A (제목·본문)</option><option>폰트 B</option></select>
+          <p id="font-help" class="help">지원 폰트 목록·사용권·대체 방식은 Q-04에서 확정합니다.</p>
+        </div>
+      </fieldset>
+
+      <div class="card grid gap-3">
+        <label class="flex items-center gap-3"><input type="checkbox" class="h-5 w-5" checked> <span>이 설정을 내 브랜드로 저장하고 다음 프로젝트에서 재사용</span></label>
+        <div class="field max-w-sm"><label for="bname">브랜드 이름</label><input id="bname" class="input" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <aside class="sticky top-20 self-start" aria-label="브랜드 미리보기">
+      <div class="card grid gap-3">
+        <h2 class="font-bold">미리보기</h2>
+        <div class="ph h-48"><span>표지 샘플(브랜드 반영)</span></div>
+        <div><span class="line line-h w-60"></span><span class="line w-90"></span><span class="line w-75"></span></div>
+        <p class="help">입력 즉시 반영되는 간단 미리보기입니다. 실제 시안은 다음 단계 이후 생성됩니다.</p>
+      </div>
+    </aside>
+
+    <div class="flex flex-wrap justify-between gap-3 col-span-2">
+      <a class="btn" href="S-03-type.html">이전</a>
+      <button class="btn btn-primary" type="submit">저장하고 다음: 원고 가져오기</button>
+    </div>
+  </form>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

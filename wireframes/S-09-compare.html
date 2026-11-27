@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-09 내용 대조 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-09" data-title="내용 대조" data-funcs="F-013"
+  data-note="기준 원고(가져오기 시점)와 현재 캔버스 비교. 스타일 변경은 누락 아님, 사용자 수정은 ‘달라진 내용’, 비교 불가는 ‘미확인’(차이 없음에 포함 안 함). 표→차트는 값·항목이 보존되면 누락 아님. 코멘트·첨부 이미지는 검사 제외. 비교 기준·검사 실패 정책은 Q-09. 캔버스 내 사이드 패널로 구성해도 됨."
+  data-links='[{"to":"S-08-canvas.html","label":"위치 확인·편집 → S-08"},{"to":"S-10-download-confirm.html","label":"PDF 다운로드 → S-10"}]'>
+<main id="main" class="mx-auto max-w-[1200px] py-6 px-6">
+  <nav aria-label="현재 위치" class="mb-2 text-sm"><a class="underline" href="S-08-canvas.html">캔버스</a> <span aria-hidden="true">›</span> 내용 대조</nav>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div><h1 class="text-2xl font-bold">원고와 현재 디자인 대조</h1>
+      <p class="muted">가져오기 시점의 원고를 기준으로 비교한 결과입니다. 코멘트는 검사하지 않습니다.</p></div>
+    <button class="btn" type="button">다시 대조하기</button>
+  </div>
+
+  <h2 class="sr-only">요약</h2>
+  <ul class="mb-6 grid list-none gap-3 p-0 grid-cols-3" role="status">
+    <li class="card"><p class="text-sm muted">달라진 내용</p><p class="text-2xl font-bold">3건</p></li>
+    <li class="card"><p class="text-sm muted">누락</p><p class="text-2xl font-bold">1건</p></li>
+    <li class="card"><p class="text-sm muted">미확인 (비교 불가)</p><p class="text-2xl font-bold">3건</p></li>
+  </ul>
+
+  <div class="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="분류 필터">
+    <button class="btn btn-primary" type="button" aria-pressed="true">전체 7</button>
+    <button class="btn" type="button" aria-pressed="false">달라진 내용 3</button>
+    <button class="btn" type="button" aria-pressed="false">누락 1</button>
+    <button class="btn" type="button" aria-pressed="false">미확인 3</button>
+  </div>
+
+  <div class="tablewrap">
+    <table class="wf">
+      <caption class="sr-only">대조 결과 목록</caption>
+      <thead><tr>
+        <th scope="col">분류</th><th scope="col">내용</th><th scope="col">기준 원고 위치</th><th scope="col">현재 위치</th><th scope="col"><span class="sr-only">동작</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="tag">△ 달라짐</span></td><td>수치 “1,200” → “1,250”</td><td>원고 3페이지 · 본문</td><td>캔버스 3페이지</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 수치 변경</span></a></td></tr>
+        <tr><td><span class="tag">△ 달라짐</span></td><td>문구가 수정됨</td><td>원고 5페이지 · 제목</td><td>캔버스 5페이지</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 문구 수정</span></a></td></tr>
+        <tr><td><span class="tag">△ 달라짐</span></td><td>페이지 순서가 바뀜</td><td>원고 9페이지</td><td>캔버스 8페이지</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 순서 변경</span></a></td></tr>
+        <tr><td><span class="tag tag-solid">✕ 누락</span></td><td>문단 삭제됨</td><td>원고 12페이지 · 본문 3번째 문단</td><td>없음</td><td><a class="btn" href="S-08-canvas.html">페이지로 이동<span class="sr-only">: 문단 누락</span></a></td></tr>
+        <tr><td><span class="tag tag-dash">? 미확인</span></td><td>이미지 2개 — 가져오기 실패 항목</td><td>원고 7페이지</td><td>캔버스 7페이지</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 이미지 미확인</span></a></td></tr>
+        <tr><td><span class="tag tag-dash">? 미확인</span></td><td>표 — 지원하지 않는 요소</td><td>원고 18페이지</td><td>캔버스 18페이지</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 표 미확인</span></a></td></tr>
+        <tr><td><span class="tag tag-dash">? 미확인</span></td><td>차트의 값이 일부 비교 불가</td><td>원고 21페이지 · 표</td><td>캔버스 21페이지 · 차트</td><td><a class="btn" href="S-08-canvas.html">캔버스에서 보기<span class="sr-only">: 차트 미확인</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="help mt-2">표를 같은 값·항목으로 차트로 바꾼 경우는 누락으로 표시하지 않습니다.</p>
+
+  <div class="mt-6 flex flex-wrap justify-between gap-3">
+    <a class="btn" href="S-08-canvas.html">캔버스로 돌아가기</a>
+    <a class="btn btn-primary" href="S-10-download-confirm.html">PDF 다운로드</a>
+  </div>
+
+  <h2 class="mb-3 mt-10 text-lg font-bold">상태 변형</h2>
+  <div class="grid gap-4 grid-cols-3">
+    <section class="variant"><h3>차이 없음</h3><div class="card-dashed" role="status"><p class="font-bold">✓ 가져온 원고와 같습니다.</p><p class="muted text-sm">차이·누락·미확인 항목이 없습니다. 다운로드 시 추가 확인을 생략합니다.</p></div></section>
+    <section class="variant"><h3>대조 중</h3><div class="card" role="status" aria-live="polite"><p class="font-bold">비교하는 중…</p><span class="line w-90"></span><span class="line w-60"></span></div></section>
+    <section class="variant"><h3>대조 실행 실패 (정책 Q-09)</h3><div class="card-dashed" role="alert"><p class="err">대조를 완료하지 못했습니다.</p><p class="muted text-sm">‘차이 없음’으로 처리하지 않습니다.</p><button class="btn mt-2" type="button">다시 시도</button></div></section>
+  </div>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

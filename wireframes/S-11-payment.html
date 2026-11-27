@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-11 다운로드·결제 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-11" data-title="다운로드·결제" data-funcs="F-015"
+  data-note="최초 2회 무료, 3회차부터 단건 결제, 구독 없음. 무료 2회 집계 단위·단건 가격·재다운로드 과금·차감 시점은 Q-10 미정(금액·횟수는 자리표시). 결제 취소·실패 시 디자인 유지. 같은 요청 재처리 시 중복 차감·청구 금지(P-01)."
+  data-links='[{"to":"S-12-export.html","label":"무료 이용 또는 결제 완료 → S-12"},{"to":"S-08-canvas.html","label":"결제 취소·실패, 돌아가기 → S-08"}]'>
+<main id="main" class="mx-auto max-w-[1000px] py-6 px-6">
+  <nav aria-label="현재 위치" class="mb-2 text-sm"><a class="underline" href="S-08-canvas.html">캔버스</a> <span aria-hidden="true">›</span> PDF 다운로드</nav>
+  <h1 class="mb-1 text-2xl font-bold">PDF 다운로드</h1>
+  <p class="muted mb-6">다운로드 전에 무료 잔여 횟수 또는 결제 금액을 확인하세요.</p>
+
+  <section class="card mb-6" aria-labelledby="h-sum">
+    <h2 id="h-sum" class="mb-2 font-bold">다운로드 대상</h2>
+    <dl class="grid gap-1 text-sm grid-cols-[140px_1fr]">
+      <dt class="font-bold">프로젝트</dt><dd>2026 SaaS 가이드북</dd>
+      <dt class="font-bold">페이지 수</dt><dd>30페이지</dd>
+      <dt class="font-bold">원고 대조</dt><dd>달라짐 3 · 누락 1 · 미확인 3 — 확인하고 진행함 <a class="underline" href="S-09-compare.html">다시 보기</a></dd>
+      <dt class="font-bold">포함 내용</dt><dd>코멘트(핀·텍스트·첨부 이미지)는 PDF에 포함되지 않습니다.</dd>
+    </dl>
+  </section>
+
+  <div class="grid gap-6 grid-cols-2">
+    <section class="card grid content-start gap-3" aria-labelledby="h-free">
+      <h2 id="h-free" class="text-lg font-bold">A. 무료 이용 가능 <span class="tag tag-dash">상태</span></h2>
+      <p>무료 다운로드 <strong>잔여 2회 중 1회</strong>를 사용합니다. <span class="tag tag-dash">집계 단위 Q-10</span></p>
+      <p class="help">출력에 실패해 다시 시도해도 횟수가 중복 차감되지 않습니다.</p>
+      <a class="btn btn-primary" href="S-12-export.html">무료로 PDF 만들기</a>
+    </section>
+
+    <section class="card grid content-start gap-3" aria-labelledby="h-paid">
+      <h2 id="h-paid" class="text-lg font-bold">B. 무료 횟수 소진 (3회차부터) <span class="tag tag-dash">상태</span></h2>
+      <p>이번 다운로드는 <strong>단건 결제</strong>가 필요합니다.</p>
+      <dl class="grid grid-cols-[1fr_auto] gap-1 border-y-[1.5px] border-gray-500 py-3">
+        <dt>PDF 1건</dt><dd class="font-bold">금액 <span class="tag tag-dash">Q-10 미정</span></dd>
+      </dl>
+      <div class="ph h-24"><span>결제 수단 입력 영역(외부 결제 UI)</span></div>
+      <label class="flex items-start gap-3"><input type="checkbox" class="mt-1 h-5 w-5" required> <span class="text-sm">결제 금액과 환불 조건을 확인했습니다. <span class="tag tag-dash">정책 Q-10</span></span></label>
+      <button class="btn btn-primary" type="button">결제하고 PDF 만들기</button>
+      <p class="help">구독 없이 이 다운로드 건에 대해서만 결제됩니다. 결제 완료 후 PDF가 제공됩니다.</p>
+    </section>
+  </div>
+
+  <div class="mt-6"><a class="btn" href="S-08-canvas.html">취소하고 캔버스로</a></div>
+
+  <h2 class="mb-3 mt-10 text-lg font-bold">상태 변형</h2>
+  <div class="grid gap-4 grid-cols-3">
+    <section class="variant"><h3>결제 진행 중</h3><div class="card" role="status" aria-live="polite"><p class="font-bold">결제를 처리하는 중…</p><button class="btn mt-2" type="button" disabled aria-disabled="true">처리 중</button><p class="help mt-1">중복 제출을 막습니다.</p></div></section>
+    <section class="variant"><h3>결제 취소·실패</h3><div class="card-dashed" role="alert"><p class="err">결제가 완료되지 않았습니다.</p><p class="muted text-sm">디자인은 그대로 유지됩니다. 청구되지 않았습니다.</p><div class="mt-2 flex gap-2"><button class="btn btn-primary" type="button">다시 시도</button><a class="btn" href="S-08-canvas.html">캔버스로</a></div></div></section>
+    <section class="variant"><h3>이미 결제된 건 재시도</h3><div class="card-dashed" role="status"><p class="font-bold">✓ 이미 결제된 다운로드입니다.</p><p class="muted text-sm">추가 결제 없이 출력만 다시 진행합니다.</p><a class="btn btn-primary mt-2" href="S-12-export.html">출력 다시 시도</a></div></section>
+  </div>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

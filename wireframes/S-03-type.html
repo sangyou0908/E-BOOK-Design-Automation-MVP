@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-03 제작 유형 선택 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-03" data-title="제작 유형 선택" data-funcs="F-001" data-step="1"
+  data-note="3종 기본 템플릿(BR-01). 유형 미선택 시 생성 진행 불가. 선택은 라디오 그룹(키보드 방향키)."
+  data-links='[{"to":"S-04-brand.html","label":"프로젝트 생성 → S-04 브랜드 설정"},{"to":"S-02-projects.html","label":"취소 → S-02"}]'>
+<main id="main" class="mx-auto max-w-[1100px] py-6 px-6">
+  <nav aria-label="현재 위치" class="mb-2 text-sm"><a class="underline" href="S-02-projects.html">프로젝트</a> <span aria-hidden="true">›</span> 새 제작</nav>
+  <h1 class="mb-1 text-2xl font-bold">어떤 E-book을 만들까요?</h1>
+  <p class="muted mb-6">유형에 맞는 기본 템플릿이 연결됩니다. 이후 브랜드를 등록하고 원고를 가져옵니다.</p>
+
+  <form action="S-04-brand.html">
+    <fieldset class="mb-6">
+      <legend class="legend mb-3">제작 유형 <span class="req" aria-hidden="true">*</span></legend>
+      <div class="grid gap-4 grid-cols-3">
+        <label class="card flex cursor-pointer flex-col gap-3 has-[:checked]:border-[3px] has-[:checked]:border-gray-900">
+          <span class="flex items-center gap-2"><input type="radio" name="type" value="guide" class="h-5 w-5" required checked> <span class="text-lg font-bold">가이드북</span></span>
+          <span class="ph h-40"><span>템플릿 썸네일</span></span>
+          <span class="muted text-sm">단계별 사용법·노하우를 정리한 문서. 목차·챕터 중심 구성.</span>
+        </label>
+        <label class="card flex cursor-pointer flex-col gap-3 has-[:checked]:border-[3px] has-[:checked]:border-gray-900">
+          <span class="flex items-center gap-2"><input type="radio" name="type" value="report" class="h-5 w-5"> <span class="text-lg font-bold">데이터 리포트</span></span>
+          <span class="ph h-40"><span>템플릿 썸네일</span></span>
+          <span class="muted text-sm">조사·성과 수치를 표·차트로 보여주는 문서.</span>
+        </label>
+        <label class="card flex cursor-pointer flex-col gap-3 has-[:checked]:border-[3px] has-[:checked]:border-gray-900">
+          <span class="flex items-center gap-2"><input type="radio" name="type" value="intro" class="h-5 w-5"> <span class="text-lg font-bold">서비스 소개서</span></span>
+          <span class="ph h-40"><span>템플릿 썸네일</span></span>
+          <span class="muted text-sm">제품·서비스 특징과 사례를 소개하는 문서.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="field mb-6 max-w-md">
+      <label for="name">프로젝트 이름 <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" class="input" name="name" required aria-required="true" aria-describedby="name-help" autocomplete="off">
+      <p id="name-help" class="help">목록에서 구분할 이름입니다. 나중에 바꿀 수 있습니다.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-3">
+      <a class="btn" href="S-02-projects.html">취소</a>
+      <button class="btn btn-primary" type="submit">다음: 브랜드 설정</button>
+    </div>
+  </form>
+
+  <section class="variant mt-8">
+    <h3>상태 변형 · 유형 미선택 후 제출</h3>
+    <div class="card-dashed" role="alert">
+      <p class="err">제작 유형을 선택해 주세요.</p>
+      <p class="muted text-sm">오류 요약으로 포커스를 이동하고, 해당 필드 그룹에도 같은 메시지를 표시합니다.</p>
+    </div>
+  </section>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>

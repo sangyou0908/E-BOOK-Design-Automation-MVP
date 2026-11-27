@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>S-02 프로젝트 목록 · 와이어프레임</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="wf.css">
+</head>
+<body data-screen="S-02" data-title="프로젝트 목록" data-funcs="F-001, F-011, F-012, F-018"
+  data-note="홈. 프로젝트 열기는 저장 단계에 따라 S-07(샘플 검토 중) 또는 S-08로 이동(Q-08에서 확정). 복제본은 별도 프로젝트로 목록에 추가되며 무료 횟수는 초기화되지 않음(Q-10)."
+  data-links='[{"to":"S-03-type.html","label":"새 제작 시작 → S-03"},{"to":"S-08-canvas.html","label":"열기(편집 중) → S-08"},{"to":"S-07-sample-review.html","label":"열기(샘플 검토 중) → S-07"}]'>
+<main id="main" class="mx-auto max-w-[1440px] py-6 px-6">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">프로젝트</h1>
+    <a class="btn btn-primary" href="S-03-type.html">+ 새 제작 시작</a>
+  </div>
+
+  <div class="mb-4 flex flex-wrap items-end gap-3">
+    <div class="field min-w-[220px] flex-1 max-w-sm">
+      <label for="q">프로젝트 검색</label>
+      <input id="q" class="input" type="search" placeholder="프로젝트 이름" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="type">유형</label>
+      <select id="type" class="select"><option>전체</option><option>가이드북</option><option>데이터 리포트</option><option>서비스 소개서</option></select>
+    </div>
+    <div class="field">
+      <label for="sort">정렬</label>
+      <select id="sort" class="select"><option>최근 수정순</option><option>이름순</option></select>
+    </div>
+  </div>
+
+  <p id="toast" class="card mb-4 text-sm" role="status" aria-live="polite">복제본 “2026 SaaS 가이드북 (복사본)”이 목록에 추가되었습니다. <a class="underline" href="#p3">바로 보기</a></p>
+
+  <h2 class="sr-only">프로젝트 목록</h2>
+  <ul class="grid list-none gap-4 p-0 grid-cols-4">
+    <li class="card grid gap-3" id="p1">
+      <div class="ph h-36"><span>표지 미리보기</span></div>
+      <div>
+        <h3 class="font-bold break">2026 SaaS 가이드북</h3>
+        <p class="muted text-sm">가이드북 · 수정 2026-11-24</p>
+        <p class="mt-1"><span class="tag tag-solid">편집 중</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn btn-primary flex-1" href="S-08-canvas.html">열기</a>
+        <button class="btn" type="button">복제</button>
+        <button class="btn btn-icon" type="button" aria-label="2026 SaaS 가이드북 더보기" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      </div>
+    </li>
+    <li class="card grid gap-3" id="p2">
+      <div class="ph h-36"><span>표지 미리보기</span></div>
+      <div>
+        <h3 class="font-bold break">HR 데이터 리포트 Q3</h3>
+        <p class="muted text-sm">데이터 리포트 · 수정 2026-11-22</p>
+        <p class="mt-1"><span class="tag tag-dash">샘플 검토 중</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn flex-1" href="S-07-sample-review.html">이어서 열기</a>
+        <button class="btn" type="button">복제</button>
+        <button class="btn btn-icon" type="button" aria-label="HR 데이터 리포트 Q3 더보기" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      </div>
+    </li>
+    <li class="card grid gap-3" id="p3">
+      <div class="ph h-36"><span>표지 미리보기</span></div>
+      <div>
+        <h3 class="font-bold break">2026 SaaS 가이드북 (복사본)</h3>
+        <p class="muted text-sm">가이드북 · 수정 방금 전</p>
+        <p class="mt-1"><span class="tag tag-solid">편집 중</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn btn-primary flex-1" href="S-08-canvas.html">열기</a>
+        <button class="btn" type="button">복제</button>
+        <button class="btn btn-icon" type="button" aria-label="복사본 더보기" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      </div>
+    </li>
+    <li class="card grid gap-3" id="p4">
+      <div class="ph h-36"><span>표지 미리보기</span></div>
+      <div>
+        <h3 class="font-bold break">컨설팅 서비스 소개서</h3>
+        <p class="muted text-sm">서비스 소개서 · 수정 2026-11-18</p>
+        <p class="mt-1"><span class="tag">PDF 다운로드 이력 있음</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn btn-primary flex-1" href="S-08-canvas.html">열기</a>
+        <button class="btn" type="button">복제</button>
+        <button class="btn btn-icon" type="button" aria-label="컨설팅 서비스 소개서 더보기" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      </div>
+    </li>
+  </ul>
+
+  <section class="mt-8 grid gap-4 grid-cols-2" aria-label="상태 변형">
+    <div class="variant">
+      <h3>상태 변형 · 프로젝트 없음 (빈 상태)</h3>
+      <div class="card-dashed text-center">
+        <p class="font-bold">아직 만든 E-book이 없습니다.</p>
+        <p class="muted text-sm">준비된 원고(PPTX 또는 Google Docs)로 첫 프로젝트를 시작해 보세요.</p>
+        <a class="btn btn-primary mt-3" href="S-03-type.html">첫 제작 시작</a>
+      </div>
+    </div>
+    <div class="variant">
+      <h3>상태 변형 · 목록 불러오기 실패</h3>
+      <div class="card-dashed" role="alert">
+        <p class="err">프로젝트 목록을 불러오지 못했습니다.</p>
+        <button class="btn mt-3" type="button">다시 시도</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="wf.js"></script>
+</body>
+</html>
